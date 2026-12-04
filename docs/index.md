@@ -5,7 +5,7 @@ icon: lucide/home
 # SoloSocius
 
 <p align="center">
-    <img src="assets/logo.png" width="100px" alt="logo" /><br/>
+    <img src="/assets/logo.png" width="100px" alt="logo" /><br/>
     🔥 A lightweight, single-user ActivityPub server built for self-hosting. 🙋
 </p>
 
@@ -14,7 +14,7 @@ icon: lucide/home
 SoloSocius is an experimental ActivityPub implementation focused on simplicity. It allows a single user to publish posts, interact with the [Fediverse](https://en.wikipedia.org/wiki/Fediverse) (Decentralised social network), and host their own social presence without the complexity of a multi-user platform.
 
 <p align="center">
-  <img src="assets/desktop2.png" alt="Desktop">
+  <img src="/assets/desktop2.png" alt="Desktop">
 </p>
 
 ---

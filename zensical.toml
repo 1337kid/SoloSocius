@@ -19,6 +19,11 @@ nav = [
         { "Building using Docker Compose" = "docs/installation/docker.md" },
         { "Manual Installation " = "docs/installation/manual.md" },
       ] },
+      { "Usage" = [
+        { "Account Setup" = "docs/usage/account-setup.md" },
+        { "Update Account" = "docs/usage/update-account.md" },
+        { "Delete Account" = "docs/usage/delete-account.md" }
+      ] }
     ] },
   ] },
 ]

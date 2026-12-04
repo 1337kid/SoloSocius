@@ -1,7 +1,7 @@
 # Building SoloSocius Manually
 
 !!! info "Info"
-    This guide explains how to install and run SoloSocius directly on a Linux server without Docker.
+This guide explains how to install and run SoloSocius directly on a Linux server without Docker.
 
 The instructions below assume an Ubuntu 24.04 LTS server with `sudo` access.
 
@@ -9,10 +9,9 @@ The instructions below assume an Ubuntu 24.04 LTS server with `sudo` access.
 
 Before installing SoloSocius, make sure your server has:
 
-* Ubuntu 24.04 LTS
-* A domain name pointing to the server
-* `sudo` access
-* Ports `80` and `443` accessible from the Internet
+- Ubuntu 24.04 LTS or higher
+- A domain name pointing to the server
+- Ports `80` and `443` accessible from the Internet
 
 SoloSocius requires the following services:
 
@@ -22,235 +21,6 @@ SoloSocius requires the following services:
 | PostgreSQL | Application database      | `5432`         |
 | Redis      | Cache and background data | `6379`         |
 | Caddy      | Reverse proxy and HTTPS   | `80`, `443`    |
-
-## Update the System
-
-Update the system package lists and install the basic dependencies.
-
-```bash
-sudo apt update
-sudo apt upgrade -y
-sudo apt install -y curl git ca-certificates
-```
-
-## Install Node.js
-
-SoloSocius requires Node.js 24.
-
-Node.js 24 is currently an LTS release. The official Node.js documentation provides `nvm` as one way to install and manage Node.js versions.
-
-Install `nvm`:
-
-```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.7/install.sh | bash
-```
-
-Reload your shell:
-
-```bash
-source ~/.bashrc
-```
-
-Install Node.js 24:
-
-```bash
-nvm install 24
-```
-
-Set Node.js 24 as the default version:
-
-```bash
-nvm alias default 24
-nvm use 24
-```
-
-Verify the installation:
-
-```bash
-node --version
-npm --version
-```
-
-You should see Node.js `v24.x.x`.
-
-## Install pnpm
-
-SoloSocius is a pnpm workspace, so pnpm is required to install its dependencies.
-
-Enable Corepack:
-
-```bash
-corepack enable
-```
-
-Then prepare pnpm:
-
-```bash
-corepack prepare pnpm@latest --activate
-```
-
-Verify the installation:
-
-```bash
-pnpm --version
-```
-
-## Install PostgreSQL
-
-SoloSocius uses PostgreSQL 17.
-
-The PostgreSQL project provides an official APT repository containing supported PostgreSQL versions.
-
-Install the PostgreSQL repository helper:
-
-```bash
-sudo apt install -y postgresql-common ca-certificates
-```
-
-Configure the PostgreSQL APT repository:
-
-```bash
-sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh
-```
-
-Update the package lists:
-
-```bash
-sudo apt update
-```
-
-Install PostgreSQL 17:
-
-```bash
-sudo apt install -y postgresql-17
-```
-
-Check that PostgreSQL is running:
-
-```bash
-sudo systemctl status postgresql
-```
-
-If it is not running, start it:
-
-```bash
-sudo systemctl start postgresql
-```
-
-Enable PostgreSQL to start automatically after reboot:
-
-```bash
-sudo systemctl enable postgresql
-```
-
-### Create the SoloSocius Database
-
-Switch to the PostgreSQL administrator account:
-
-```bash
-sudo -u postgres psql
-```
-
-Create a database user:
-
-```sql
-CREATE USER solosocius WITH PASSWORD 'CHANGE_THIS_PASSWORD';
-```
-
-Create the application database:
-
-```sql
-CREATE DATABASE solosocius OWNER solosocius;
-```
-
-Exit PostgreSQL:
-
-```sql
-\q
-```
-
-!!! warning "Use a Strong Password"
-    Replace `CHANGE_THIS_PASSWORD` with a strong, randomly generated password.
-
-The resulting database connection string will look similar to:
-
-```text
-postgresql://solosocius:CHANGE_THIS_PASSWORD@localhost:5432/solosocius
-```
-
-## Install Redis
-
-SoloSocius uses Redis for its Redis-backed functionality.
-
-Redis provides an official APT repository for Ubuntu and Debian systems.
-
-Install the required packages:
-
-```bash
-sudo apt install -y lsb-release curl gpg
-```
-
-Add the Redis repository signing key:
-
-```bash
-curl -fsSL https://packages.redis.io/gpg \
-  | sudo gpg --dearmor -o /usr/share/keyrings/redis-archive-keyring.gpg
-```
-
-Set the correct permissions:
-
-```bash
-sudo chmod 644 /usr/share/keyrings/redis-archive-keyring.gpg
-```
-
-Add the Redis repository:
-
-```bash
-echo "deb [signed-by=/usr/share/keyrings/redis-archive-keyring.gpg] https://packages.redis.io/deb $(lsb_release -cs) main" \
-  | sudo tee /etc/apt/sources.list.d/redis.list
-```
-
-Update the package lists:
-
-```bash
-sudo apt update
-```
-
-Install Redis:
-
-```bash
-sudo apt install -y redis
-```
-
-Start Redis:
-
-```bash
-sudo systemctl start redis-server
-```
-
-Enable Redis at boot:
-
-```bash
-sudo systemctl enable redis-server
-```
-
-Check the service:
-
-```bash
-sudo systemctl status redis-server
-```
-
-Test Redis:
-
-```bash
-redis-cli ping
-```
-
-A successful installation should return:
-
-```text
-PONG
-```
 
 ## Clone the Repository
 
@@ -308,8 +78,8 @@ This is equivalent to the dependency installation performed during the Docker bu
 
 SoloSocius contains two applications:
 
-* `backend`
-* `frontend`
+- `backend`
+- `frontend`
 
 The frontend requires `NEXT_PUBLIC_API_URL` during the build.
 
@@ -326,11 +96,14 @@ pnpm --filter backend --filter frontend build
 ```
 
 !!! note
-    `NEXT_PUBLIC_API_URL` is a build-time variable for the Next.js frontend. If you change this value later, rebuild the frontend.
+`NEXT_PUBLIC_API_URL` is a build-time variable for the Next.js frontend. If you change this value later, rebuild the frontend.
 
 ## Database Migration
 
-Before starting SoloSocius for the first time, run the database migration required by the project.
+The backend runs pending Drizzle migrations automatically before accepting requests. Ensure
+`DATABASE_URL` points to a reachable database before starting the backend.
+
+You can also run migrations manually:
 
 ```bash
 pnpm --filter backend migrate
@@ -398,7 +171,7 @@ sudo chown -R solosocius:solosocius /opt/solosocius
 ```
 
 !!! note
-    If you cloned the repository directly into `/opt/solosocius`, you can skip the `cp` command.
+If you cloned the repository directly into `/opt/solosocius`, you can skip the `cp` command.
 
 ### Backend Service
 
@@ -434,7 +207,7 @@ WantedBy=multi-user.target
 ```
 
 !!! warning
-    If Node.js and pnpm were installed using `nvm`, `/usr/bin/env pnpm` may not work from systemd because systemd does not load your interactive shell's `nvm` environment.
+If Node.js and pnpm were installed using `nvm`, `/usr/bin/env pnpm` may not work from systemd because systemd does not load your interactive shell's `nvm` environment.
 
     `In that case, use the absolute path to the Node.js/pnpm installation or install Node.js system-wide.`
 
@@ -516,10 +289,10 @@ Caddy is used as the public-facing reverse proxy for SoloSocius.
 
 It will:
 
-* Listen on ports `80` and `443`
-* Automatically obtain TLS certificates
-* Forward requests to the frontend and backend
-* Keep the Node.js services private
+- Listen on ports `80` and `443`
+- Automatically obtain TLS certificates
+- Forward requests to the frontend and backend
+- Keep the Node.js services private
 
 Caddy provides an official package repository for Debian and Ubuntu.
 
@@ -581,7 +354,7 @@ sudo nano /etc/caddy/Caddyfile
 Replace `example.com` with your actual domain.
 
 !!! info
-    Caddy automatically manages HTTPS certificates when the domain points to the server and ports `80` and `443` are reachable from the Internet.
+Caddy automatically manages HTTPS certificates when the domain points to the server and ports `80` and `443` are reachable from the Internet.
 
 Validate the configuration:
 
@@ -636,7 +409,7 @@ sudo ufw status
 ```
 
 !!! warning
-    PostgreSQL (`5432`) and Redis (`6379`) should not be exposed publicly. They should remain accessible only from the local machine unless you have a specific reason to expose them.
+PostgreSQL (`5432`) and Redis (`6379`) should not be exposed publicly. They should remain accessible only from the local machine unless you have a specific reason to expose them.
 
 ## Startup
 
