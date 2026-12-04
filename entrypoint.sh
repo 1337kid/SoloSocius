@@ -1,8 +1,6 @@
 #!/bin/bash
 set -e
 
-pnpm --filter backend migrate
-
 pnpm --filter backend start &
 BACKEND_PID=$!
 

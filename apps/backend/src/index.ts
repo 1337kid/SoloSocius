@@ -16,6 +16,9 @@ import { registerValidationErrorHandler } from "./plugins/validationError.js";
 import websocketPlugin from "./plugins/websocket.js";
 import { streamingRoutes } from "./routes/streaming.router.js";
 import { setupSystemUser } from "./utils/user.js";
+import { migrate } from "drizzle-orm/postgres-js/migrator";
+import { fileURLToPath } from "node:url";
+import { db } from "./db/index.js";
 
 const fastify = Fastify({ logger: loggerConfig });
 
@@ -41,6 +44,9 @@ await fastify.register(streamingRoutes, { prefix: "/api" });
 const start = async () => {
   try {
     const port = PORT;
+    await migrate(db, {
+      migrationsFolder: fileURLToPath(new URL("../drizzle", import.meta.url)),
+    });
     await fastify.listen({ port, host: "0.0.0.0" });
     await initializeRedis();
     await setupSystemUser();
