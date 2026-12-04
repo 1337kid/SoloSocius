@@ -3,6 +3,7 @@ import {
   parseServerFrame,
   type AppliedTimelineFrame,
 } from "./apply-stream-event";
+import { API_URL } from "@/constants";
 
 type Subscription = {
   stream: TimelineStream;
@@ -81,10 +82,9 @@ export class TimelineStreamClient {
       return;
     }
 
-    const apiUrl = process.env.NEXT_PUBLIC_API_URL || "/api";
     const locationHref =
       typeof window === "undefined" ? "http://localhost/" : window.location.href;
-    const socket = new WebSocket(timelineStreamUrl(apiUrl, locationHref));
+    const socket = new WebSocket(timelineStreamUrl(API_URL, locationHref));
     this.socket = socket;
 
     socket.addEventListener("open", () => {
