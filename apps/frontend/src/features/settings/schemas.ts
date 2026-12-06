@@ -18,5 +18,10 @@ export const ResetPasswordSchema = z.object({
 	path: ["confirmPassword"]
 })
 
+export const DeleteAccountSchema = z.object({
+  password: z.string().min(8, "Password must be 8+ characters")
+})
+
 export type CreateRelaySchemaType = z.infer<typeof CreateRelaySchema>
 export type ResetPasswordSchemaType = z.infer<typeof ResetPasswordSchema>
+export type DeleteAccountSchemaType = z.infer<typeof DeleteAccountSchema>
