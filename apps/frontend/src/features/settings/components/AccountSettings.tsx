@@ -20,13 +20,18 @@ import { useSession } from "@/features/auth/hooks/useSession";
 import { useDeleteAccount } from "@/features/profile/hooks/useDeleteAccount";
 import { useFollowRequests } from "@/features/profile/hooks/useFollowRequests";
 import { useProfileData } from "@/features/profile/hooks/useProfileData";
+import { useChangePassword } from "@/features/settings/hooks/useChangePassword";
+import { ChangePasswordSection } from "./accounts/ChangePasswordSection";
 
 export function AccountSettings() {
   const { data: profileData } = useProfileData();
   const { isTogglingManualApproval, toggleManualApproval } =
     useFollowRequests();
   const [password, setPassword] = useState("");
+
   const deleteAccount = useDeleteAccount();
+  const changePassword = useChangePassword();
+
   const { endSession } = useSession();
 
   async function handleDeleteAccount() {
@@ -67,6 +72,10 @@ export function AccountSettings() {
           />
         </Field>
       </FieldGroup>
+
+      <hr className="my-2" />
+
+      <ChangePasswordSection />
 
       <hr className="my-2" />
       <span className="font-medium">Delete account</span>

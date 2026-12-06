@@ -9,6 +9,7 @@ import {
   deleteAccount,
   toggleManuallyApprovesFollowers,
   getExternalUserDetails,
+  changePassword,
 } from "../controllers/user.controller.js";
 import { actorLookupMiddleware } from "../middlewares/actorLookup.js";
 import {
@@ -79,6 +80,11 @@ export async function UserRoutes(fastify: FastifyInstance) {
     "/account",
     { schema: deleteAccountRouteSchema },
     deleteAccount,
+  );
+
+  fastify.post(
+    "/account/reset-password",
+    changePassword,
   );
 
   // Fetch external user data

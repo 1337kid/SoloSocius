@@ -1,4 +1,5 @@
 import type {
+  ChangePasswordResponse,
   CreateRelayRequest,
   CreateRelayResponse,
   DeleteRelayResponse,
@@ -40,5 +41,13 @@ export const resubscribeRelay = async (
 
 export const deleteRelay = async (id: string): Promise<DeleteRelayResponse> => {
   const { data } = await api.delete<DeleteRelayResponse>(`/relays/${id}`);
+  return data;
+};
+
+export const changePassword = async (
+  oldPassword: string,
+  newPassword: string,
+): Promise<ChangePasswordResponse> => {
+  const { data } = await api.post<ChangePasswordResponse>("/account/reset-password", { oldPassword, newPassword });
   return data;
 };

@@ -44,3 +44,7 @@ export const getUserCredentials = async () => {
 export const createUser = async (data: UserType) => {
   await db.insert(users).values(data);
 };
+
+export const changeUserPassword = async (username: string, newPasswordHash: string) => {
+  await db.update(users).set({ passwordHash: newPasswordHash }).where(eq(users.username, username));
+}

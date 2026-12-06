@@ -6,7 +6,7 @@ import {
   setLocalActorManuallyApprovesFollowers,
   getExternalActorProfile,
 } from "../db/queries/actor.js";
-import { getUserCredentials } from "../db/queries/users.js";
+import { changeUserPassword, getUserCredentials } from "../db/queries/users.js";
 import {
   broadcastProfileUpdate,
   createDeleteActorActivity,
@@ -127,4 +127,27 @@ export const getExternalUserDetails = async (
   }
 
   return reply.status(200).send(profile);
+};
+
+export const changePassword = async (
+  request: FastifyRequest<{ Body: { oldPassword: string; newPassword: string } }>,
+  reply: FastifyReply,
+) => {
+  const { oldPassword, newPassword } = request.body;
+
+  const user = await getUserCredentials();
+  if (!user) {
+    return reply.status(404).send({ error: "No local user found." });
+  }
+
+  const valid = await bcrypt.compare(oldPassword, user.passwordHash);
+  if (!valid) {
+    return reply.status(401).send({ error: "Your current password in incorrect." });
+  }
+
+  const newHashedPassword = await bcrypt.hash(newPassword, 10);
+
+  await changeUserPassword(user.username, newHashedPassword);
+
+  return reply.status(200).send({ message: "Password changed successfully." });
 };

@@ -42,3 +42,5 @@ export interface ExternalProfile {
 }
 
 export type DeleteAccountResponse = MessageResponse;
+
+export type ChangePasswordResponse = MessageResponse;
