@@ -26,3 +26,7 @@ api.interceptors.response.use(
     return Promise.reject(new ApiError(message, status));
   },
 );
+
+
+export const errorMessage = (error: unknown, fallback: string) =>
+  error instanceof ApiError ? error.message : fallback;

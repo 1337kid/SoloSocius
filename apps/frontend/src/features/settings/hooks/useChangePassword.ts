@@ -1,12 +1,8 @@
 import { useMutation } from "@tanstack/react-query";
 import { toast } from "sonner";
-
-import { ApiError } from "@/lib/api/axios";
-
+import { errorMessage } from "@/lib/api/axios";
 import { changePassword } from "../api";
 
-const errorMessage = (error: unknown, fallback: string) =>
-  error instanceof ApiError ? error.message : fallback;
 
 export function useChangePassword() {
   return useMutation({

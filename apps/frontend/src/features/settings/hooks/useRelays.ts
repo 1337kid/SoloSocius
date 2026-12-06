@@ -6,8 +6,6 @@ import type {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
-import { ApiError } from "@/lib/api/axios";
-
 import {
   addRelay,
   deleteRelay,
@@ -16,9 +14,7 @@ import {
   unsubscribeRelay,
 } from "../api";
 import { relayQueryKeys } from "../keys";
-
-const errorMessage = (error: unknown, fallback: string) =>
-  error instanceof ApiError ? error.message : fallback;
+import { errorMessage } from "@/lib/api/axios";
 
 const sortRelays = (relays: Relay[]) =>
   [...relays].sort((a, b) => a.name.localeCompare(b.name));

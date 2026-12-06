@@ -73,7 +73,7 @@ export function ChangePasswordSection() {
                     {...field}
                     id={field.name}
                     autoComplete="newPassword"
-                    placeholder="bobfromearth"
+                    placeholder="Enter your new password"
                     type="password"
                     aria-invalid={fieldState.invalid}
                   />
@@ -112,7 +112,7 @@ export function ChangePasswordSection() {
                 {changePassword.isPending ? (
                   <Spinner data-icon="inline-start" />
                 ) : null}
-                {changePassword.isPending ? "Changing..." : "Change password"}
+                {changePassword.isPending ? "Changing..." : "Change Password"}
               </Button>
             </Field>
           </div>
